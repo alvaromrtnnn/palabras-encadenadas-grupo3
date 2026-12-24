@@ -3,8 +3,8 @@
 Práctica de Procesamiento del Lenguaje Natural, Grupo 3 (UPM, 2026-27).
 
 Juego en R en el que cada palabra debe empezar por la última sílaba de la
-anterior: `polo → loro → rocoso → soso`. Gana quien diga una palabra que no
-se pueda continuar.
+anterior: `rocoso → sobrepasadlo → localismos → mostrarlo`. Gana quien diga
+una palabra que no se pueda continuar.
 
 ## Reglas
 
@@ -16,6 +16,9 @@ se pueda continuar.
 
 ## Instalación
 
+Para jugar no hay que instalar ningún paquete. `sylly` solo hace falta para
+volver a calcular las sílabas con `fuentes/preparar_datos.R`:
+
 ```r
 install.packages("sylly")
 library(sylly)
@@ -23,6 +26,26 @@ install.sylly.lang("es")
 ```
 
 ## Uso
+
+Ejecutar siempre desde la carpeta principal del proyecto.
+
+### Pregunta 1: generar una cadena
+
+Desde RStudio:
+
+```r
+source("fuentes/encadena.R", encoding = "UTF-8")
+mostrar_cadena(encadenar("rocoso", 20))
+```
+
+Desde la terminal:
+
+```
+Rscript fuentes/encadena.R rocoso 20
+```
+
+El número es el máximo de palabras de la cadena. Si no se pone, son 20.
+Hay cadenas de ejemplo en `resultados/encadena.txt`.
 
 ### Funciones comunes
 
@@ -45,25 +68,6 @@ cargar_silabas()
 | `encaja(anterior, nueva)` | Dice si una puede ir detrás de la otra |
 | `es_ganadora(palabra, usadas)` | Dice si el rival se queda sin respuesta |
 
-Ejecutar siempre desde la carpeta principal del proyecto.
-
-### Pregunta 1: generar una cadena
-
-Desde RStudio:
-
-```r
-source("fuentes/encadena.R", encoding = "UTF-8")
-mostrar_cadena(encadenar("rocoso", 20))
-```
-
-Desde la terminal:
-
-```
-Rscript fuentes/encadena.R rocoso 20
-```
-
-El número es el máximo de palabras de la cadena. Si no se pone, son 20.
-
 ### Pruebas
 
 ```r
@@ -72,10 +76,14 @@ source("pruebas/test_comun.R", encoding = "UTF-8")
 source("pruebas/test_encadena.R", encoding = "UTF-8")
 ```
 
+Cada una termina con `todo bien` si no hay fallos. La salida está en
+`resultados/pruebas.txt`.
+
 ### Datos
 
-`datos/silabas.rds` ya está calculado. No hace falta ejecutar
-`fuentes/preparar_datos.R`, que tarda más de dos horas y media.
+`datos/silabas.rds` ya está calculado: son 881.889 palabras con su primera y
+su última sílaba. No hace falta ejecutar `fuentes/preparar_datos.R`, que tarda
+más de dos horas y media.
 
 ## Carpetas
 
@@ -86,4 +94,4 @@ source("pruebas/test_encadena.R", encoding = "UTF-8")
 
 ## Equipo
 
-Álvaro Martín Navas - @alvaromrtnnn
+- Álvaro Martín Navas - [@alvaromrtnnn](https://github.com/alvaromrtnnn)
